@@ -5,7 +5,7 @@ namespace: kafka-infra
 
 resources:
   - ../../base
-  - ../../../kafka-topics/apps/resources/call-detail-records.yaml
+  - ../../../kafka-topics/apps/resources/
 
 #patches:
   # Use persistent storage in production

@@ -5,7 +5,7 @@ namespace: kafka-infra
 
 resources:
   - ../../base
-  - ../../../kafka-topics/apps/resources/
+  #- ../../../kafka-topics/apps/resources/ # Elimino del cluster topicos craedos en el capitulo 2
 
 #patches:
   # Use persistent storage in production

@@ -41,10 +41,10 @@ spec:
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:
-  name: clients
+  name: clients-dev
   namespace: kafka-infra-dev
   labels:
-    app.kubernetes.io/part-of: kafka-infra-dev
+    app.kubernetes.io/part-of: kafka-infra
 spec:
   partitions: 1
   replicas: 3

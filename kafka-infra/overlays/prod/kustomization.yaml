@@ -23,3 +23,6 @@ commonLabels:
   environment: prod
   strimzi.io/cluster: kafka-cluster
 
+
+resources:
+- kafka/kafka-topics/apps/resources/call-detail-records.yaml

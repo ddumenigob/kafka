@@ -44,7 +44,7 @@ metadata:
   name: clients
   namespace: kafka-infra-dev
   labels:
-    app.kubernetes.io/part-of: kafka-infra
+    app.kubernetes.io/part-of: kafka-infra-dev
 spec:
   partitions: 1
   replicas: 3

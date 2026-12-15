@@ -5,6 +5,7 @@ namespace: kafka-infra
 
 resources:
   - ../../base
+  - ../../../kafka-topics/apps/resources/call-detail-records.yaml
 
 #patches:
   # Use persistent storage in production
@@ -22,7 +23,3 @@ resources:
 commonLabels:
   environment: prod
   strimzi.io/cluster: kafka-cluster
-
-
-resources:
-- ../../../kafka-topics/apps/resources/call-detail-records.yaml

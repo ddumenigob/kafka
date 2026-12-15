@@ -25,4 +25,4 @@ commonLabels:
 
 
 resources:
-- ../../../../kafka/kafka-topics/apps/resources/call-detail-records.yaml
+- ../../../kafka/kafka-topics/apps/resources/call-detail-records.yaml

@@ -37,4 +37,17 @@ spec:
   replicas: 3
   config:
     cleanup.policy: compact
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: clients
+  namespace: kafka-infra-dev
+  labels:
+    app.kubernetes.io/part-of: kafka-infra
+spec:
+  partitions: 1
+  replicas: 3
+  config:
+    cleanup.policy: compact    
 

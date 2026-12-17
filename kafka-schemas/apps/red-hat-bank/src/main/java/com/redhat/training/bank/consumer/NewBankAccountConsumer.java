@@ -14,4 +14,22 @@ public class NewBankAccountConsumer {
     private static final Logger LOGGER = Logger.getLogger(NewBankAccountConsumer.class);
 
     // TODO: Create the consumer implementation
+    @Incoming("new-bank-account-in")
+    @Blocking
+    @Transactional
+    public void processMessage(NewBankAccount message) {
+
+        BankAccount entity = BankAccount.findById(message.getId());
+
+        if (entity != null) {
+            entity.profile = message.getBalance() < 100000
+                    ? "regular" : "premium";
+            LOGGER.info(
+                    "Updated Bank Account - ID: "
+                    + message.getId() + " - Type: " + entity.profile
+            );
+        } else {
+            LOGGER.info("Bank Account not found!");
+        }
+    }
 }

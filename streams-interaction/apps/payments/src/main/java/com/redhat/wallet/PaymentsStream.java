@@ -24,11 +24,19 @@ public class PaymentsStream {
     @Produces
     public Topology buildTopology() {
         // TODO: Create the stream from the "payments" topic
+        StreamsBuilder builder = new StreamsBuilder();
+        KStream<String, String> stream = builder.stream("payments", Consumed.with(keySerde, valueSerde));
 
         // TODO: use foreach to print each message
+        stream.foreach((key, amount) -> System.out.println("Received payment: " + amount));
 
         // TODO: process the stream and send the result to the "large-payments" topic
+        stream
+            .filter((key, amount) -> Integer.parseInt(amount) > 1000)
+            .to("large-payments", Produced.with(keySerde, valueSerde));
 
         // TODO: return the topology
+        return builder.build();
+
     }
 }
